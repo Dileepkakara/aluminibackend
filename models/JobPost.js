@@ -1,22 +1,49 @@
 const mongoose = require('mongoose');
 
 const jobPostSchema = new mongoose.Schema({
-  alumniId: {
+  title: {
+    type: String,
+    required: true
+  },
+  company: {
+    type: String,
+    required: true
+  },
+  description: {
+    type: String,
+    required: true
+  },
+  salary: {
+    type: String,
+    required: true
+  },
+  location: {
+    type: String,
+    required: true
+  },
+  jobType: {
+    type: String,
+    enum: ['Full Time', 'Part Time', 'Contract', 'Internship'],
+    default: 'Full Time'
+  },
+  postedBy: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
     required: true
   },
-  company: String,
-  jobRole: String,
-  packageAmount: String,
-  skills: [String],
-  description: String,
-  location: String,
-  jobMode: String,
-  postedOn: {
+  postedByName: {
+    type: String,
+    default: 'Alumni'
+  },
+  createdAt: {
     type: Date,
     default: Date.now
-  }
+  },
+  applications: [{
+    studentId: mongoose.Schema.Types.ObjectId,
+    studentName: String,
+    appliedAt: { type: Date, default: Date.now }
+  }]
 });
 
-module.exports = mongoose.model('JobPost', jobPostSchema);
+module.exports = mongoose.model('Job', jobPostSchema);

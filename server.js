@@ -17,6 +17,12 @@ app.use(express.json());
 
 // Routes
 const authRoutes = require('./routes/auth.routes');
+
+// Health check endpoint
+app.get('/', (req, res) => {
+  res.json({ message: 'Alumni Backend API is running! 🚀' });
+});
+
 app.use('/api', authRoutes);
 app.use('/api/alumni', require('./routes/alumni'));  // 👈 This is what was missing
 app.use('/api/groups', groupRoutes);
